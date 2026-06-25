@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tiệm Ăn Vặt CDAN TEAM - Ngon Nhức Nách</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #fff9f2;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: #ff9f43;
+            color: white;
+            text-align: center;
+            padding: 2rem 1rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        /* Danh sách món ăn */
+        .menu-title {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: #ee5253;
+            font-size: 2rem;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .menu-item {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .menu-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .menu-info {
+            padding: 1.5rem;
+        }
+
+        .menu-info h3 {
+            margin-bottom: 0.5rem;
+            font-size: 1.3rem;
+        }
+
+        .price {
+            color: #ee5253;
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Khu vực đặt hàng và thanh toán */
+        .order-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        @media (max-width: 768px) {
+            .order-section {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .payment-info {
+            text-align: center;
+            border-right: 1px solid #eee;
+            padding-right: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .payment-info {
+                border-right: none;
+                border-bottom: 1px solid #eee;
+                padding-right: 0;
+                padding-bottom: 2rem;
+            }
+        }
+
+        .qr-code {
+            width: 250px;
+            max-width: 100%;
+            margin: 1rem auto;
+            border: 5px solid #ff9f43;
+            border-radius: 10px;
+        }
+
+        /* Nút bấm yêu cầu xác nhận thanh toán */
+        .btn-payment-confirm {
+            background-color: #27ae60;
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 1rem;
+            width: 100%;
+            transition: background 0.2s;
+        }
+
+        .btn-payment-confirm:hover {
+            background-color: #219653;
+        }
+
+        /* Giao diện thông báo khóa Form */
+        .lock-notice {
+            background: #f9f9f9;
+            border: 2px dashed #ccc;
+            border-radius: 10px;
+            padding: 3rem 1rem;
+            text-align: center;
+            color: #777;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .lock-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Container Google Form (mặc định ẩn) */
+        .google-form-container {
+            width: 100%;
+            height: 600px;
+            display: none; 
+        }
+
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            border-radius: 10px;
+        }
+
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 1.5rem;
+            margin-top: 3rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>🍿 TIỆM ĂN VẶT CDAN TEAM 🍿</h1>
+        <p>Ăn là bay - Chê không tính tiền! Ship hỏa tốc nội thành.</p>
+    </header>
+
+    <div class="container">
+        <h2 class="menu-title">Menu Thần Thánh</h2>
+        <div class="menu-grid">
+            
+            <div class="menu-item">
+                <img src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092?auto=format&fit=crop&w=500&q=80" alt="Bánh tráng trộn">
+                <div class="menu-info">
+                    <h3>Bánh Tráng Trộn Full Topping</h3>
+                    <p class="price">25.000 đ</p>
+                    <p>Bánh tráng mềm, khô bò, khô gà, trứng cút, xoài băm và sốt bò tắc thần thánh.</p>
+                </div>
+            </div>
+
+            <div class="menu-item">
+                <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=500&q=80" alt="Chân gà sả tắc">
+                <div class="menu-info">
+                    <h3>Chân Gà Sả Tắc Rút Xương</h3>
+                    <p class="price">45.000 đ</p>
+                    <p>Chân gà giòn sần sật, thấm đẫm vị chua ngọt của tắc, thơm mùi sả và cay nồng vị ớt.</p>
+                </div>
+            </div>
+
+            <div class="menu-item">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQeleJKGE4yHpbOisSqp5L4fJ4bRw2xEj5uTZt00fjFhQ&s=10" alt="Khô gà Độ Mixi">
+                <div class="menu-info">
+                    <h3>Khô gà Độ Mixi</h3>
+                    <p class="price">36.000 đ</p>
+                    <p>Thế mà lại hay.</p>
+                </div>
+            </div>
+
+        </div>
+
+        <h2 class="menu-title">Đặt Hàng & Thanh Toán</h2>
+        <div class="order-section">
+            
+            <div class="payment-info">
+                <h3>Bước 1: Chuyển Khoản Thanh Toán</h3>
+                <p style="margin-top: 0.5rem; color: #666;">Bạn vui lòng chuyển khoản trước theo QR VietQR bên dưới:</p>
+                
+                <img class="qr-code" src="https://qr.sepay.vn/img?acc=8896183144&bank=BIDV&holder=PHUNG+THANH+NAM&template=compact&showinfo=true" alt="Mã QR Thanh Toán">
+                
+                <div style="text-align: left; background: #fff5f5; padding: 1rem; border-radius: 8px; margin-top: 1rem;">
+                    <p><strong>Ngân hàng:</strong> BIDV</p>
+                    <p><strong>Số tài khoản:</strong>8896183144 </p>
+                    <p><strong>Chủ tài khoản:</strong> PHÙNG THÀNH NAM</p>
+                    <p><strong>Nội dung:</strong> [Tên của bạn] + [Số điện thoại]</p>
+                </div>
+
+                <button class="btn-payment-confirm" onclick="showOrderForm()">Tôi đã chuyển khoản thành công ✔</button>
+            </div>
+
+            <div>
+                <h3>Bước 2: Xác Nhận Thông Tin Giao Hàng</h3>
+                <p style="margin-bottom: 1rem; color: #666;">Điền món ăn bạn chọn và địa chỉ để tiệm lên đơn ship ngay nhé!</p>
+                
+                <div id="lockNotice" class="lock-notice">
+                    <div class="lock-icon">🔒</div>
+                    <h4>Vui lòng hoàn thành Bước 1</h4>
+                    <p style="margin-top: 0.5rem; font-size: 0.9rem;">Bạn cần quét mã QR thanh toán trước, sau đó bấm nút <b>"Tôi đã chuyển khoản thành công"</b> để mở khóa Form điền thông tin ship hàng.</p>
+                </div>
+
+                <div id="formContainer" class="google-form-container">
+                    <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSfQx8yyEN2Tq1_WV3gz9MyqPFFnt78kaAYNtteEyRPC4dM4_Q/viewform?usp=dialog">Đang tải biểu mẫu...</iframe>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2026 CDAN TEAM. Hotline: 0333678159</p>
+    </footer>
+
+    <script>
+        function showOrderForm() {
+            // Ẩn bảng thông báo khóa
+            document.getElementById('lockNotice').style.display = 'none';
+            // Hiển thị Google Form
+            document.getElementById('formContainer').style.display = 'block';
+        }
+    </script>
+
+</body>
+</html>
+
+        
